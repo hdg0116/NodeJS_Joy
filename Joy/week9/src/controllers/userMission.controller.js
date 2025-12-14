@@ -4,6 +4,9 @@ import { bodyToUserMission, responseFromUserMission } from "../dtos/userMission.
 export const handleStartUserMission = async (req, res, next) => {
   /*
     #swagger.tags = ["UserMission"]
+    #swagger.security = [{
+      bearerAuth: []
+    }]
     #swagger.summary = "유저 미션 시작 API"
     #swagger.description = `
       특정 유저가 특정 미션에 도전(시작)합니다.<br/>

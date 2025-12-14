@@ -4,6 +4,9 @@ import { bodyToReview, responseFromReview, responseFromUserReviews } from "../dt
 export const handleAddReview = async (req, res, next) => {
   /*
   #swagger.tags = ['Review']
+  #swagger.security = [{
+    bearerAuth: []
+  }]
   #swagger.summary = '리뷰 작성 API'
   #swagger.description = '특정 가게에 리뷰를 작성합니다.'
 

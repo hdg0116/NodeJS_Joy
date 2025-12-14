@@ -104,6 +104,9 @@ export const handleUpdateUserPreferences = async (req, res, next) => {
 export const handleUpdateUserInfo = async (req, res, next) => {
   /*
     #swagger.tags = ['User']
+    #swagger.security = [{
+      bearerAuth: []
+    }]
     #swagger.summary = '사용자 정보 수정 API'
     #swagger.description = '사용자 프로필 정보를 수정합니다.'
 

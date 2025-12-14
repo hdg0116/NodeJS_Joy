@@ -5,6 +5,9 @@ export const handleAddMission = async (req, res, next) => {
   /*
     #swagger.summary = "가게 미션 생성 API"
     #swagger.tags = ["Mission"]
+    #swagger.security = [{
+      bearerAuth: []
+    }]
     #swagger.description = "특정 가게에 새로운 미션을 생성합니다."
 
     #swagger.parameters['storeId'] = {
@@ -276,6 +279,9 @@ export const handleCompleteUserMission = async (req, res, next) => {
   /*
     #swagger.summary = "미션 완료 처리 API"
     #swagger.tags = ["Mission"]
+    #swagger.security = [{
+      bearerAuth: []
+    }]
     #swagger.description = "유저가 진행 중인 미션을 완료 상태로 변경합니다."
 
     #swagger.parameters['userMissionId'] = {

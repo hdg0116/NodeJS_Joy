@@ -92,27 +92,44 @@ app.use(
 );
 
 
-app.get("/openapi.json", async (req, res, next) => {
+app.get("/openapi.json", async (req, res) => {
   // #swagger.ignore = true
   const options = {
     openapi: "3.0.0",
     disableLogs: true,
     writeOutputFile: false,
   };
-  const outputFile = "/dev/null"; // 파일 출력은 사용하지 않습니다.
+
   const routes = [
     "./src/index.js",
     "./src/controllers/*.js"
   ];
+
   const doc = {
     info: {
       title: "UMC 9th",
       description: "UMC 9th Node.js 테스트 프로젝트입니다.",
     },
     host: "localhost:3000",
+
+    components: {
+      securitySchemes: {
+        bearerAuth: {
+          type: "http",
+          scheme: "bearer",
+          bearerFormat: "JWT",
+        },
+      },
+    },
+
+    security: [
+      {
+        bearerAuth: [],
+      },
+    ],
   };
 
-  const result = await swaggerAutogen(options)(outputFile, routes, doc);
+  const result = await swaggerAutogen(options)("/dev/null", routes, doc);
   res.json(result ? result.data : null);
 });
 
