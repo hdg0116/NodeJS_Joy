@@ -27,18 +27,18 @@ export const responseFromUser = (user, preferences = []) => {
     : [];
 
   return {
-    user_id: user.id,
+    userId: user.id,
     name: user.name,
     nickname: user.nickname,
     email: user.email,
     gender: user.gender,
     birth: formatDateToKST(user.birth),
     address: user.address,
-    detail_address: user.detail_address || "",
-    phone_num: user.phone_num || "",
-    point: user.current_point || 0,
+    detailAddress: user.detailAddress || "",
+    phoneNumber: user.phoneNumber || "",
+    point: user.currentPoint || 0,
     preferences: preferenceList,
-    created_at: formatDateToKST(user.created_at || new Date()),
+    createdAt: formatDateToKST(user.createdAt || new Date()),
   };
 };
 
