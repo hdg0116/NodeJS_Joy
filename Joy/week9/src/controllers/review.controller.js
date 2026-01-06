@@ -1,4 +1,4 @@
-import { addReview, listMyReviews, listUserReviews } from "../services/review.service.js";
+import { addReview, listReviewsByUser } from "../services/review.service.js";
 import { bodyToReview, responseFromReview, responseFromReviewsList } from "../dtos/review.dto.js";
 
 export const handleAddReview = async (req, res, next) => {
@@ -186,7 +186,10 @@ export const handleListUserReviews = async (req, res, next) => {
 
   try {
     const { userId } = req.params;
-    const reviews = await listUserReviews(Number(userId));
+    const reviews = await listReviewsByUser({
+      userId: Number(userId),
+      requireAuth: false,
+    });
     res.success({
       message: "내가 작성한 리뷰 목록 조회 성공",
       data: responseFromReviewsList(reviews),
@@ -283,7 +286,10 @@ export const handleListMyReviews = async (req, res, next) => {
   try {
     const userId = req.user?.id;
 
-    const reviews = await listMyReviews(userId);
+    const reviews = await listReviewsByUser({
+      userId,
+      requireAuth: true,
+    });
 
     res.success({
       message: "내 리뷰 조회 성공",

@@ -62,7 +62,10 @@ export const addReview = async (storeId, reviewData) => {
   }
 };
 
-export const listUserReviews = async (userId) => {
+export const listReviewsByUser = async ({ userId, requireAuth = false }) => {
+  if (requireAuth && !userId) {
+    throw new AppError(StatusCodes.UNAUTHORIZED, "로그인이 필요합니다.");
+  }
 
   if (isNaN(userId)) {
     throw new AppError(StatusCodes.BAD_REQUEST, "userId는 숫자여야 합니다.");
@@ -71,26 +74,10 @@ export const listUserReviews = async (userId) => {
   try {
     const reviews = await getReviewsByUserId(userId);
     return responseFromReviewsList(reviews);
-
   } catch (err) {
     throw new AppError(
       StatusCodes.INTERNAL_SERVER_ERROR,
-      `유저 리뷰 조회 중 오류가 발생했습니다. (${err.message})`
-    );
-  }
-};
-
-export const listMyReviews = async (userId) => {
-  if (!userId) {
-    throw new AppError(StatusCodes.UNAUTHORIZED, "로그인이 필요합니다.");
-  }
-  try {
-    const reviews = await getReviewsByUserId(userId);
-    return responseFromReviewsList(reviews);
-  } catch (err) {
-    throw new AppError(
-      StatusCodes.INTERNAL_SERVER_ERROR,
-      `내 리뷰 조회 중 오류가 발생했습니다. (${err.message})`
+      `리뷰 조회 중 오류가 발생했습니다. (${err.message})`
     );
   }
 };
