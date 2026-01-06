@@ -7,6 +7,11 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum AuthProvider {
+  LOCAL
+  GOOGLE
+}
+
 model User {
   id              BigInt            @id @default(autoincrement())
   name            String            @db.VarChar(40)
@@ -17,7 +22,8 @@ model User {
   detailAddress   String?           @map("detail_address") @db.VarChar(255)
   phoneNumber     String?           @map("phone_num") @db.VarChar(60)
   email           String            @unique @db.VarChar(60)
-  password        String            @db.VarChar(200)
+  password        String?            @db.VarChar(200)
+  provider  AuthProvider  @default(LOCAL)
   createdAt       DateTime          @default(now()) @map("created_at") @db.DateTime(6)
   updatedAt       DateTime          @default(now()) @map("updated_at") @db.DateTime(6)
   status          UserStatus

@@ -29,7 +29,7 @@ const googleVerify = async (profile) => {
     throw new Error(`profile.email was not found: ${profile}`);
   }
 
-  const user = await prisma.user.findFirst({ where: { email } });
+  const user = await prisma.user.findUnique({ where: { email } });
   if (user !== null) {
     return { id: user.id, email: user.email, name: user.name };
   }
@@ -38,7 +38,8 @@ const googleVerify = async (profile) => {
     data: {
       email,
       name: profile.displayName,
-      password: "",               
+      provider: "GOOGLE",
+      password: null,         
       status: "active",         
       gender: null,           
       birth: null,                   
@@ -96,7 +97,7 @@ const jwtOptions = {
 
 export const jwtStrategy = new JwtStrategy(jwtOptions, async (payload, done) => {
   try {
-    const user = await prisma.user.findFirst({ where: { id: payload.id } });
+    const user = await prisma.user.findUnique({ where: { id: payload.id } });
 
     if (user) {
       return done(null, user);
