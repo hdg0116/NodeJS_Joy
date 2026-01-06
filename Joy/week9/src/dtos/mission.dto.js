@@ -1,3 +1,5 @@
+import { formatDateToKST } from "../utils/date.util";
+
 export const bodyToMission = (body) => ({
   title: body.title,
   point: body.point !== undefined ? Number(body.point) : null,
@@ -14,7 +16,7 @@ export const responseFromMission = (mission) => {
     point: mission.point,
     description: mission.description,
     status: mission.status,
-    createdAt: mission.created_at,  
+    createdAt: formatDateToKST(mission.created_at),  
   };
 };
 
@@ -25,7 +27,7 @@ export const responseFromStoreMissions = (missions) => {
     description: m.description,
     point: m.point,
     status: m.status,
-    createdAt: m.created_at,
+    createdAt: formatDateToKST(m.created_at),
   }));
 };
 
@@ -33,8 +35,8 @@ export const responseFromUserMissions = (missions) => {
   return missions.map((m) => ({
     userMissionId: m.id,
     status: m.status,
-    startedAt: m.started_at,
-    completedAt: m.completed_at,
+    startedAt: formatDateToKST(m.started_at),
+    completedAt: formatDateToKST(m.completed_at),
     mission: {
       title: m.mission.title,
       description: m.mission.description,

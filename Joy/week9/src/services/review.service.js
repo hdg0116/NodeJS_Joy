@@ -2,7 +2,7 @@ import { findStoreById } from "../repositories/store.repository.js";
 import { createReview, getMyReviews, getUserReviews } from "../repositories/review.repository.js";
 import { AppError } from "../utils/AppError.js";
 import { StatusCodes } from "http-status-codes";
-import { responseFromMyReviews, responseFromUserReviews } from "../dtos/review.dto.js";
+import { responseFromReviewsList } from "../dtos/review.dto.js";
 
 export const addReview = async (storeId, reviewData) => {
 
@@ -70,7 +70,7 @@ export const listUserReviews = async (userId) => {
 
   try {
     const reviews = await getUserReviews(userId);
-    return responseFromUserReviews(reviews);
+    return responseFromReviewsList(reviews);
 
   } catch (err) {
     throw new AppError(
@@ -86,7 +86,7 @@ export const listMyReviews = async (userId) => {
   }
   try {
     const reviews = await getMyReviews(userId);
-    return responseFromMyReviews(reviews);
+    return responseFromReviewsList(reviews);
   } catch (err) {
     throw new AppError(
       StatusCodes.INTERNAL_SERVER_ERROR,

@@ -1,3 +1,5 @@
+import { formatDateToKST } from "../utils/date.util";
+
 export const bodyToUserMission = (body) => ({
   userId: body.userId ?? body.user_id,
 });
@@ -10,6 +12,6 @@ export const responseFromUserMission = (userMission) => {
     userId: userMission.user_id || userMission.userId,
     missionId: userMission.mission_id || userMission.missionId,
     status: userMission.status,
-    startedAt: userMission.started_at,
+    startedAt: formatDateToKST(userMission.started_at),
   };
 };

@@ -1,3 +1,5 @@
+import { formatDateToKST } from "../utils/date.util";
+
 export const responseFromReviews = (reviews) => {
   return {
     data: reviews.map((r) => ({
@@ -5,7 +7,7 @@ export const responseFromReviews = (reviews) => {
       title: r.title,
       detail: r.detail,
       rating: r.rating,
-      createdAt: r.created_at,
+      createdAt: formatDateToKST(r.created_at),
       userId: r.user_id,
       store: {
         id: r.store.id,

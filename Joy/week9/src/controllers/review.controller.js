@@ -1,5 +1,5 @@
 import { addReview, listMyReviews, listUserReviews } from "../services/review.service.js";
-import { bodyToReview, responseFromReview, responseFromUserReviews } from "../dtos/review.dto.js";
+import { bodyToReview, responseFromReview, responseFromReviewsList } from "../dtos/review.dto.js";
 
 export const handleAddReview = async (req, res, next) => {
   /*
@@ -189,7 +189,7 @@ export const handleListUserReviews = async (req, res, next) => {
     const reviews = await listUserReviews(Number(userId));
     res.success({
       message: "내가 작성한 리뷰 목록 조회 성공",
-      data: responseFromUserReviews(reviews),
+      data: responseFromReviewsList(reviews),
     });
   } catch (err) {
     next(err);
