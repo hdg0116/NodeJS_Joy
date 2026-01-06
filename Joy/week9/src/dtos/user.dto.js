@@ -1,4 +1,4 @@
-import { formatDateToKST } from "../utils/date.util";
+import { formatDateToKST } from "../utils/date.util.js";
 
 export const bodyToUser = (body) => {
   const birth = body.birth ? new Date(body.birth) : null;

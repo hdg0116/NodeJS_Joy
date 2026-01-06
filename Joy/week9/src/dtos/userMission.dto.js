@@ -1,4 +1,4 @@
-import { formatDateToKST } from "../utils/date.util";
+import { formatDateToKST } from "../utils/date.util.js";
 
 export const bodyToUserMission = (body) => ({
   userId: body.userId ?? body.user_id,

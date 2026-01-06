@@ -1,4 +1,4 @@
-import { formatDateToKST } from "../utils/date.util";
+import { formatDateToKST } from "../utils/date.util.js";
 
 export const bodyToReview = (body) => ({
   userId: body.userId ?? null,
