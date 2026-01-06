@@ -137,20 +137,24 @@ BigInt.prototype.toJSON = function () {
   return this.toString();
 };
 
+// User
 app.post("/users/signup", handleUserSignUp);
+app.get("/users/:userId/missions", isLogin, handleListUserMissions);
+app.get("/users/:userId/reviews", isLogin, handleListUserReviews);
+app.patch("/users/:userId", isLogin, handleUpdateUserInfo);
+
+// Store
 app.post("/stores/:storeId/reviews", isLogin, handleAddReview);
 app.post("/stores/:storeId/missions", isLogin, handleAddMission);
-app.post("/missions/:missionId/start", isLogin, handleStartUserMission);
-
 app.get("/stores/:storeId/reviews", isLogin, handleListStoreReviews);
-app.get("/users/:userId/reviews", isLogin, handleListUserReviews);
 app.get("/stores/:storeId/missions", isLogin, handleListStoreMissions);
-app.get("/users/:userId/missions", isLogin, handleListUserMissions);
-app.get("/reviews/me", isLogin, handleListMyReviews);
-app.get("/stores/:storeId/reviews", isLogin, handleListStoreReviews);
 
+// Mission
+app.post("/missions/:missionId/start", isLogin, handleStartUserMission);
 app.patch("/missions/:userMissionId/complete", isLogin, handleCompleteUserMission);
-app.patch("/users/:userId", isLogin, handleUpdateUserInfo);
+
+// Review
+app.get("/reviews/me", isLogin, handleListMyReviews);
 
 app.use((err, req, res, next) => {
   if (res.headersSent) {
