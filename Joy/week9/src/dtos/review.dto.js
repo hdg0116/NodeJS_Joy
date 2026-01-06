@@ -13,13 +13,13 @@ export const responseFromReview = (review) => {
   };
 
   return {
-    review_id: review.id,
-    store_id: review.store_id,
-    user_id: review.user_id,
+    reviewId: review.id,
+    storeId: review.store_id,
+    userId: review.user_id,
     title: review.title,
     detail: review.detail,
     rating: review.rating,
-    created_at: formatDate(review.created_at || new Date()),
+    createdAt: formatDate(review.created_at || new Date()),
   };
 };
 

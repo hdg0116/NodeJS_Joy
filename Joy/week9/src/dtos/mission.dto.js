@@ -8,13 +8,13 @@ export const responseFromMission = (mission) => {
   if (!mission) return null;
 
   return {
-    mission_id: mission.id,
-    store_id: mission.store_id,
+    missionId: mission.id,
+    storeId: mission.store_id,
     title: mission.title,
     point: mission.point,
     description: mission.description,
     status: mission.status,
-    created_at: mission.created_at,  
+    createdAt: mission.created_at,  
   };
 };
 
@@ -25,7 +25,7 @@ export const responseFromStoreMissions = (missions) => {
     description: m.description,
     point: m.point,
     status: m.status,
-    created_at: m.created_at,
+    createdAt: m.created_at,
   }));
 };
 
