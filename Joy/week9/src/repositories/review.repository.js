@@ -13,27 +13,9 @@ export const createReview = async (storeId, data) => {
   });
 };
 
-export const getUserReviews = async (userId) => {
+export const getReviewsByUserId = async (userId) => {
   return prisma.review.findMany({
     where: { user_id: userId, status: "active" },
-    select: {
-      id: true,
-      title: true,
-      detail: true,
-      rating: true,
-      created_at: true,
-      store: { select: { store: true } },
-    },
-    orderBy: { created_at: "desc" },
-  });
-};
-
-export const getMyReviews = async (userId) => {
-  return prisma.review.findMany({
-    where: {
-      user_id: userId,
-      status: "active",
-    },
     select: {
       id: true,
       title: true,

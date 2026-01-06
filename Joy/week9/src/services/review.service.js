@@ -1,5 +1,5 @@
 import { findStoreById } from "../repositories/store.repository.js";
-import { createReview, getMyReviews, getUserReviews } from "../repositories/review.repository.js";
+import { createReview, getReviewsByUserId } from "../repositories/review.repository.js";
 import { AppError } from "../utils/AppError.js";
 import { StatusCodes } from "http-status-codes";
 import { responseFromReviewsList } from "../dtos/review.dto.js";
@@ -69,7 +69,7 @@ export const listUserReviews = async (userId) => {
   }
 
   try {
-    const reviews = await getUserReviews(userId);
+    const reviews = await getReviewsByUserId(userId);
     return responseFromReviewsList(reviews);
 
   } catch (err) {
@@ -85,7 +85,7 @@ export const listMyReviews = async (userId) => {
     throw new AppError(StatusCodes.UNAUTHORIZED, "로그인이 필요합니다.");
   }
   try {
-    const reviews = await getMyReviews(userId);
+    const reviews = await getReviewsByUserId(userId);
     return responseFromReviewsList(reviews);
   } catch (err) {
     throw new AppError(
